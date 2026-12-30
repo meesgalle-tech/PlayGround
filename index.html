@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#071b15" />
+  <title>FOOTBALL MOBILE — Matchday</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="Football Mobile 3D match"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Football Mobile home"><span class="brand-ball">●</span><span>FOOTBALL<span class="brand-light">MOBILE</span></span></a>
+      <div class="live-pill"><i></i> LIVE MATCH</div>
+      <button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♪</button>
+    </header>
+    <section class="scoreboard" aria-label="Match score">
+      <div class="team-chip home-chip"><span class="crest crest-home">FM</span><span>YOUR XI</span></div>
+      <div class="score-center"><span id="homeScore">0</span><b>:</b><span id="awayScore">0</span><div class="match-clock" id="clock">00:00</div></div>
+      <div class="team-chip away-chip"><span>RIVALS</span><span class="crest crest-away">R</span></div>
+    </section>
+    <div class="match-label"><span class="label-line"></span> EXHIBITION MATCH <span class="label-line"></span></div>
+    <aside class="right-hud">
+      <div class="minimap-card"><div class="minimap-title">PITCH RADAR <span>● LIVE</span></div><canvas id="radar" width="132" height="176"></canvas></div>
+      <div class="possession"><span>POSSESSION</span><strong id="possession">54%</strong><div class="possession-track"><i></i></div></div>
+    </aside>
+    <div class="player-tag" id="playerTag"><span class="tag-dot"></span> YOU <small>9</small></div>
+    <div class="toast" id="toast">NICE PASS!</div>
+    <div class="bottom-hud"><span class="hint-key">SHIFT</span><span>SPRINT</span><span class="hint-sep">·</span><span class="hint-key">SPACE</span><span>SHOOT</span><span class="hint-sep">·</span><span class="hint-key">E</span><span>PASS</span></div>
+    <div class="mobile-controls" id="mobileControls">
+      <div class="stick-zone" id="stickZone"><div class="stick-base"><div class="stick-knob" id="stickKnob"></div></div></div>
+      <div class="action-controls"><button class="action-btn pass-btn" data-action="pass"><span>↗</span><small>PASS</small></button><button class="action-btn shoot-btn" data-action="shoot"><span>◉</span><small>SHOOT</small></button><button class="action-btn sprint-btn" data-action="sprint"><span>ϟ</span><small>SPRINT</small></button></div>
+    </div>
+    <section class="overlay" id="startOverlay">
+      <div class="overlay-card intro-card">
+        <div class="eyebrow"><span></span> YOUR MOMENT. YOUR MATCH.</div>
+        <h1>OWN THE<br/><em>GAME.</em></h1>
+        <p>Take control. Find the space. Make it count.</p>
+        <div class="feature-row"><div><b>01</b><span>CONTROL<br/>THE PITCH</span></div><div><b>02</b><span>CREATE<br/>YOUR CHANCE</span></div><div><b>03</b><span>TAKE<br/>THE SHOT</span></div></div>
+        <button id="playBtn" class="play-btn"><span>KICK OFF</span><b>→</b></button>
+        <div class="controls-note"><span>W A S D</span> MOVE <i></i> <span>SPACE</span> SHOOT <i></i> <span>E</span> PASS</div>
+      </div>
+    </section>
+    <section class="overlay hidden" id="resultOverlay">
+      <div class="overlay-card result-card"><div class="eyebrow"><span></span> FULL TIME</div><h2 id="resultTitle">WHAT A MATCH.</h2><div class="result-score"><span id="finalHome">0</span><b>:</b><span id="finalAway">0</span></div><p id="resultCopy">The final whistle blows.</p><button id="againBtn" class="play-btn"><span>PLAY AGAIN</span><b>↻</b></button></div>
+    </section>
+    <button class="pause-btn" id="pauseBtn" aria-label="Pause match">Ⅱ</button>
+    <div class="pause-overlay hidden" id="pauseOverlay"><div><span class="eyebrow">MATCH PAUSED</span><h2>TAKE A BREATHER.</h2><button id="resumeBtn" class="play-btn"><span>RESUME MATCH</span><b>→</b></button></div></div>
+    <div class="kickoff-flash" id="kickoffFlash"><span>KICK OFF</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
