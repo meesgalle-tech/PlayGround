@@ -99,15 +99,75 @@
     const haze = ctx.createLinearGradient(0, H * .24, 0, H * .49); haze.addColorStop(0, '#cbf1d000'); haze.addColorStop(1, '#b8e3b50b'); ctx.fillStyle = haze; ctx.fillRect(0, H * .2, W, H * .3);
   }
   function drawGoal(z, facing = 1) {
-    const half = 3.8, height = 2.35;
-    const corners = [[-half,0,z],[half,0,z],[-half,height,z],[half,height,z],[-half,0,z + facing * 1.5],[half,0,z + facing * 1.5],[-half,height,z + facing * 1.5],[half,height,z + facing * 1.5]];
-    const pts = corners.map(([x,y,d]) => project({x,y,z:d}));
+    const half = 3.8, height = 2.35, depth = 2.8;
+    const backZ = z + facing * depth;
+    const corners = [
+      [-half, 0, z], [half, 0, z], [-half, height, z], [half, height, z],
+      [-half, 0, backZ], [half, 0, backZ], [-half, height, backZ], [half, height, backZ]
+    ];
+    const pts = corners.map(([x,y,d]) => project({x, y, z:d}));
     if (pts.some(p => !p)) return;
-    ctx.fillStyle = '#f2f5ee13'; ctx.beginPath(); ctx.moveTo(pts[2].x,pts[2].y); ctx.lineTo(pts[3].x,pts[3].y); ctx.lineTo(pts[7].x,pts[7].y); ctx.lineTo(pts[6].x,pts[6].y); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#eff5e2a8'; ctx.lineWidth = 1.6; ctx.beginPath();
-    [[2,3],[0,2],[1,3],[0,1],[2,6],[3,7],[6,7],[0,4],[1,5],[4,6],[5,7]].forEach(([a,b]) => { ctx.moveTo(pts[a].x,pts[a].y); ctx.lineTo(pts[b].x,pts[b].y); }); ctx.stroke();
-    ctx.strokeStyle = '#eaf2e257'; ctx.lineWidth = .7;
-    for(let i=1;i<5;i++){let t=i/5;ctx.beginPath();ctx.moveTo(lerp(pts[2].x,pts[3].x,t),lerp(pts[2].y,pts[3].y,t));ctx.lineTo(lerp(pts[6].x,pts[7].x,t),lerp(pts[6].y,pts[7].y,t));ctx.stroke();}
+
+    // Subtle net volume.  Depth is visible without visually flipping the frame.
+    ctx.save();
+    ctx.fillStyle = '#eaf2df18';
+    ctx.beginPath();
+    ctx.moveTo(pts[2].x, pts[2].y);
+    ctx.lineTo(pts[3].x, pts[3].y);
+    ctx.lineTo(pts[7].x, pts[7].y);
+    ctx.lineTo(pts[6].x, pts[6].y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Horizontal and vertical net lines, clipped to the goal mouth and back plane.
+    ctx.beginPath();
+    for (let row = 0; row <= 7; row++) {
+      const t = row / 7;
+      const y = lerp(0, height, t);
+      for (const side of [-1, 1]) {
+        const front = project({x: -half * side, y, z});
+        const back = project({x: -half * side, y, z:backZ});
+        if (front && back) { ctx.moveTo(front.x, front.y); ctx.lineTo(back.x, back.y); }
+      }
+    }
+    for (let col = 0; col <= 10; col++) {
+      const t = col / 10;
+      const x = lerp(-half, half, t);
+      const topFront = project({x, y:height, z});
+      const topBack = project({x, y:height, z:backZ});
+      const bottomFront = project({x, y:0, z});
+      const bottomBack = project({x, y:0, z:backZ});
+      if (topFront && topBack) { ctx.moveTo(topFront.x, topFront.y); ctx.lineTo(topBack.x, topBack.y); }
+      if (bottomFront && bottomBack) { ctx.moveTo(bottomFront.x, bottomFront.y); ctx.lineTo(bottomBack.x, bottomBack.y); }
+    }
+    ctx.strokeStyle = '#eef5e785';
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+
+    // Transverse net mesh gives the goal an actual mesh appearance.
+    ctx.beginPath();
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
+      const xFront = lerp(-half, half, t);
+      const xBack = lerp(-half, half, t);
+      const frontTop = project({x:xFront, y:height, z});
+      const backBottom = project({x:xBack, y:0, z:backZ});
+      if (frontTop && backBottom) { ctx.moveTo(frontTop.x, frontTop.y); ctx.lineTo(backBottom.x, backBottom.y); }
+    }
+    ctx.strokeStyle = '#eef5e744';
+    ctx.lineWidth = 0.55;
+    ctx.stroke();
+
+    // Solid white goal frame, drawn last so it is always crisp and upright.
+    ctx.strokeStyle = '#f7f8ef';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    [[2,3],[0,2],[1,3],[0,1],[2,6],[3,7],[6,7],[4,6],[5,7]].forEach(([a,b]) => {
+      ctx.moveTo(pts[a].x, pts[a].y);
+      ctx.lineTo(pts[b].x, pts[b].y);
+    });
+    ctx.stroke();
+    ctx.restore();
   }
   function drawPitch() {
     const corners = [{x:pitch.left,y:0,z:pitch.back},{x:pitch.right,y:0,z:pitch.back},{x:pitch.right,y:0,z:pitch.goal},{x:pitch.left,y:0,z:pitch.goal}];
