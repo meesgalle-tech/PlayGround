@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#101619">
+  <title>Wayfinder — Worldbound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="3D world exploration game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wayfinder home"><span class="brand-mark">W</span><span>WAYFINDER <i>WORLDBOUND</i></span></a>
+      <div class="top-actions"><div class="signal"><span></span> LIVE WORLD</div><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♪</button><button class="icon-btn" id="helpBtn" aria-label="Help">?</button></div>
+    </header>
+    <section class="location-card">
+      <div class="eyebrow"><span class="pin">⌖</span> FIELD JOURNAL <span class="line"></span><span id="regionCode">JP · 35°41′</span></div>
+      <h1 id="cityName">Tokyo</h1><p id="citySub">Shinjuku · Japan</p>
+      <div class="weather"><span id="weatherGlyph">☼</span><span id="weatherText">GOLDEN HOUR</span><span class="weather-sep">/</span><span id="tempText">18°</span></div>
+    </section>
+    <section class="objective-card">
+      <div class="objective-head"><span class="objective-icon">✳</span><span>EXPEDITION</span><button id="journalBtn" class="dots">•••</button></div>
+      <h2 id="objectiveTitle">Fragments of the old world</h2>
+      <p>Find the lost keepsakes hidden around the city.</p>
+      <div class="progress-row"><div class="progress-track"><span id="progressFill"></span></div><b id="lootCount">0 / 4</b></div>
+      <div class="progress-caption"><span>RELICS RECOVERED</span><span id="cityCount">01 / 06 CITIES</span></div>
+    </section>
+    <div class="right-rail"><button class="rail-btn map-btn" id="mapBtn"><span>⌖</span><small>WORLD MAP</small></button><button class="rail-btn pack-btn" id="packBtn"><span>▤</span><small>PACK <b id="packCount">00</b></small></button></div>
+    <div class="hint" id="hint"><span class="hint-key">WASD</span> MOVE <span class="hint-sep">·</span><span class="hint-key">E</span> PICK UP</div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="mobile-controls" id="mobileControls">
+      <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joyKnob"></div></div>
+      <button class="interact-btn" id="interactBtn"><span>✦</span><small>COLLECT</small></button>
+    </div>
+    <div class="reticle"><span></span></div>
+    <div class="bottom-bar"><div class="coordinates"><span class="coord-icon">⌖</span><span id="coords">35.6762° N&nbsp; 139.6503° E</span><span class="coord-divider"></span><span>ON FOOT</span></div><button class="travel-btn" id="travelBtn">CHOOSE DESTINATION <span>↗</span></button></div>
+    <div class="modal-backdrop" id="modalBackdrop">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+        <div class="modal-kicker">YOUR NEXT CHAPTER</div><h2 id="modalTitle">Where to next?</h2><p class="modal-intro" id="modalIntro">Six cities. Hundreds of little stories. Pick a place to wander.</p>
+        <div class="city-grid" id="cityGrid"></div>
+        <div class="modal-foot"><span>✦ &nbsp;Every city has its own keepsakes to find</span><button id="resumeBtn">BACK TO EXPLORING</button></div>
+      </section>
+    </div>
+    <div class="notice" id="notice"><span class="notice-symbol">✳</span><div><b id="noticeTitle">Recovered</b><span id="noticeText">A keepsake added to your pack.</span></div><button id="noticeClose">×</button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
