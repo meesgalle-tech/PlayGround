@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a17">
+  <title>Wio Kart — Greenlight Grand Prix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wio Kart home"><span class="brand-mark">W</span><span>WIO<span class="brand-light">KART</span></span></a>
+      <div class="event-label"><span class="live-dot"></span> GREENLIGHT GRAND PRIX <span class="event-divider">/</span> RACE 01</div>
+      <button class="sound-button" id="soundButton" aria-label="Toggle sound"><span id="soundIcon">♫</span><span class="sound-word">SOUND ON</span></button>
+    </header>
+
+    <section class="game-frame" aria-label="Wio Kart racing game">
+      <canvas id="game" aria-label="Race track. Use arrow keys or WASD to steer and accelerate."></canvas>
+      <div class="vignette"></div>
+      <div class="race-hud" id="raceHud" aria-live="polite">
+        <div class="hud-card position-card"><span class="hud-label">POSITION</span><strong id="position">1<sup>ST</sup></strong><span class="hud-sub">OF 4 RACERS</span></div>
+        <div class="hud-center"><span class="track-name">SUNSET CIRCUIT</span><span class="lap-readout">LAP <b id="lap">1</b><i>/</i>3</span></div>
+        <div class="hud-card speed-card"><span class="hud-label">SPEED</span><strong><span id="speed">000</span><small>KM/H</small></strong><div class="speed-meter"><i id="speedMeter"></i></div></div>
+      </div>
+      <div class="item-box" id="itemBox"><span class="item-kicker">ITEM</span><span class="item-icon" id="itemIcon">—</span><span class="item-name" id="itemName">EMPTY</span><span class="item-hint">PRESS <kbd>F</kbd></span></div>
+      <div class="countdown" id="countdown" hidden><span>3</span></div>
+      <div class="overlay intro-overlay" id="introOverlay">
+        <div class="intro-copy"><div class="eyebrow"><span class="sparkle">✳</span> YOUR NEXT FAVORITE RACE</div><h1>READY,<br><em>GREEN</em><span class="period">.</span></h1><p>One mustachioed speedster. Three laps.<br>A whole lot of friendly competition.</p>
+          <button class="play-button" id="playButton"><span>START YOUR ENGINES</span><b>↗</b></button>
+          <div class="intro-meta"><span><i class="keycap">↑</i> ACCELERATE</span><span><i class="keycap">←</i><i class="keycap">→</i> STEER</span><span><i class="keycap">F</i> USE ITEM</span></div>
+        </div><div class="intro-stamp"><span>LUIGI</span><strong>#01</strong><i>THE GREEN<br>LIGHTNING</i></div>
+        <span class="overlay-track-label">SUNSET CIRCUIT · 3 LAPS · 4 RACERS</span>
+      </div>
+      <div class="overlay pause-overlay" id="pauseOverlay" hidden><div class="pause-panel"><span class="eyebrow">TAKE A BREATHER</span><h2>PAUSED<span class="period">.</span></h2><p>Your kart's right where you left it.</p><button class="play-button" id="resumeButton"><span>BACK TO RACE</span><b>↗</b></button><span class="pause-tip">PRESS <kbd>ESC</kbd> TO RESUME</span></div></div>
+      <div class="overlay finish-overlay" id="finishOverlay" hidden><div class="finish-panel"><span class="eyebrow">SUNSET CIRCUIT · FINISH LINE</span><h2 id="finishTitle">RACE<br>COMPLETE<span class="period">.</span></h2><div class="finish-result"><span>YOUR FINISH</span><strong id="finishPosition">1ST</strong></div><p id="finishMessage">That's how you take the long way home.</p><button class="play-button" id="replayButton"><span>RACE AGAIN</span><b>↗</b></button></div></div>
+      <div class="mobile-controls" id="mobileControls"><button class="steer" data-control="left" aria-label="Steer left">‹</button><button class="mobile-item" id="mobileItem" aria-label="Use item">✦</button><button class="steer" data-control="right" aria-label="Steer right">›</button><button class="accelerate" data-control="accelerate" aria-label="Accelerate">GO <span>▲</span></button></div>
+      <div class="flash-message" id="flashMessage"></div>
+    </section>
+    <footer class="bottom-bar"><div class="course-note"><span class="footer-dot"></span> A LITTLE FRIENDLY RIVALRY <span class="footer-sep">·</span> BIG GREEN ENERGY</div><div class="footer-controls"><span>DRIFT <kbd>SHIFT</kbd></span><span>PAUSE <kbd>ESC</kbd></span></div><div class="footer-credit">BUILT FOR THE JOY OF THE DRIVE <span>✳</span></div></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
